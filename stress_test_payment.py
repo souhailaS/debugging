@@ -107,9 +107,12 @@ if __name__ == "__main__":
 
     stats = stress_test(num_payments, num_threads)
 
-    if stats and stats.get('has_duplicates'):
-        print("\nRACE CONDITION CONFIRMED")
-        print("Fix: Use counter_lock around lines 24-26")
-    else:
-        print("\nNo race condition detected")
-        print(f"Try: python3 stress_test_payment.py 50 20")
+    if stats:
+        has_duplicates = stats.get('has_duplicates', False)
+        counter_mismatch = stats.get('current_counter', 0) != stats.get('completed', 0)
+
+        if has_duplicates or counter_mismatch:
+            print("\nRACE CONDITION CONFIRMED")
+            # print("Fix: Use counter_lock")
+        else:
+            print("\nNo race condition detected")
