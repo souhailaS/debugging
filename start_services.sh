@@ -61,11 +61,11 @@ GATEWAY_PID=$!
 echo "$USER_PID $INVENTORY_PID $NOTIFICATION_PID $ORDER_PID $PAYMENT_PID $GATEWAY_PID" > .service_pids
 
 echo "Services running:"
-# echo "  - User Service:         http://localhost:5001 (PID: $USER_PID)"
-# echo "  - Inventory Service:    http://localhost:5002 (PID: $INVENTORY_PID)"
-# echo "  - Notification Service: http://localhost:5003 (PID: $NOTIFICATION_PID)"
-# echo "  - Order Service:        http://localhost:5004 (PID: $ORDER_PID)"
-# echo "  - Payment Service:      http://localhost:5005 (PID: $PAYMENT_PID)"
-# echo "  - API Gateway:          http://localhost:5010 (PID: $GATEWAY_PID)"
-# echo ""
+echo "  - User Service:         http://localhost:5001 (PID: $USER_PID)"
+echo "  - Inventory Service:    http://localhost:5002 (PID: $INVENTORY_PID)"
+echo "  - Notification Service: http://localhost:5003 (PID: $NOTIFICATION_PID)"
+echo "  - Order Service:        http://localhost:5004 (PID: $ORDER_PID)"
+echo "  - Payment Service:      http://localhost:5005 (PID: $PAYMENT_PID)"
+echo "  - API Gateway:          http://localhost:5010 (PID: $GATEWAY_PID)"
+echo ""
 

@@ -1,3 +1,6 @@
+# Debugging Lecture Demo
+
+This is the "buggy" e-commerce system we used in demo of the lecture on debugging. It has bugs to demo how to proceed to demo real-world bugs. The system includes bugs in server-side Python code (which you can debug with IDE debuggers) and client-side JavaScript code (which you can debug with browser developer tools). One component also has performance problems, which we used to show how profilers like [py-spy](https://github.com/benfred/py-spy) can help find slow code (see `debuging-perfromance-send-batch.txt` for example commands). Since the system has multiple services, we also show how distributed tracing systems like [Jaeger](https://www.jaegertracing.io/) can help you understand how requests flow through the services (see `distributed-tracing.txt` for setup instructions). Check `simplle-curl-commands.txt` for example API calls to test the system.
 
 ## System Architecture
 
