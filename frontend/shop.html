@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Shop</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="shop.css">
+</head>
+<body>
+    <div class="shop-container">
+        <header>
+            <h1>Online Shop</h1>
+            <p>Logged in as: <span id="current-user">Guest</span></p>
+            <div class="promo-banner">
+                <strong>SPECIAL OFFER: BUY 2 GET 3RD FREE!</strong>
+            </div>
+        </header>
+
+        <div class="shop-layout">
+            <main class="products-section">
+                <h2>Available Products</h2>
+                <div id="product-list"></div>
+            </main>
+
+            <aside class="sidebar">
+                <section class="cart-section">
+                    <h2 id="cart-header">Your Cart</h2>
+                    <div id="cart-content">
+                        <p>Cart is empty</p>
+                    </div>
+                    <div id="discount-code-section" style="display:none; margin-top: 15px; padding-top: 15px; border-top: 1px solid #000;">
+                        <label for="discount-code-input" style="font-weight: bold; display: block; margin-bottom: 5px;">Discount Code:</label>
+                        <input type="text" id="discount-code-input" placeholder="Enter code" style="width: calc(100% - 80px); padding: 5px; border: 1px solid #000;">
+                        <button onclick="applyDiscountCode()" style="width: 70px; padding: 5px; margin-left: 5px;">Apply</button>
+                        <div id="discount-code-message" style="margin-top: 5px; font-size: 12px;"></div>
+                    </div>
+                    <button id="checkout-btn" onclick="checkout()" style="display:none;">Checkout</button>
+                </section>
+
+                <section class="orders-section">
+                    <h2>Your Orders</h2>
+                    <div id="orders-list">
+                        <p>No orders yet</p>
+                    </div>
+                </section>
+            </aside>
+        </div>
+
+        <footer>
+        </footer>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="payment-modal" style="display:none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center;">
+        <div style="background: white; padding: 30px; border: 2px solid #000; max-width: 400px; width: 90%;">
+            <h2 style="margin-top: 0;">Complete Payment</h2>
+            <div id="payment-order-summary" style="margin-bottom: 20px; padding: 15px; border: 1px solid #000; background: #f9f9f9;">
+            </div>
+            <form id="payment-form">
+                <label for="card-number" style="display: block; margin-bottom: 5px; font-weight: bold;">Card Number:</label>
+                <input type="text" id="card-number" placeholder="4111111111111111" value="4111111111111111" style="width: 100%; padding: 8px; margin-bottom: 15px; border: 1px solid #000; box-sizing: border-box;">
+
+                <label for="card-holder" style="display: block; margin-bottom: 5px; font-weight: bold;">Card Holder:</label>
+                <input type="text" id="card-holder" placeholder="John Doe" value="John Doe" style="width: 100%; padding: 8px; margin-bottom: 15px; border: 1px solid #000; box-sizing: border-box;">
+
+                <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                    <div style="flex: 1;">
+                        <label for="expiry-date" style="display: block; margin-bottom: 5px; font-weight: bold;">Expiry:</label>
+                        <input type="text" id="expiry-date" placeholder="MM/YY" value="12/25" style="width: 100%; padding: 8px; border: 1px solid #000; box-sizing: border-box;">
+                    </div>
+                    <div style="flex: 1;">
+                        <label for="cvv" style="display: block; margin-bottom: 5px; font-weight: bold;">CVV:</label>
+                        <input type="text" id="cvv" placeholder="123" value="123" maxlength="3" style="width: 100%; padding: 8px; border: 1px solid #000; box-sizing: border-box;">
+                    </div>
+                </div>
+
+                <div id="payment-error" style="display:none; color: red; margin-bottom: 10px; font-size: 14px;"></div>
+                <div id="payment-success" style="display:none; color: green; margin-bottom: 10px; font-size: 14px;"></div>
+
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button type="button" onclick="processPayment()" id="pay-btn" style="flex: 1; padding: 10px; background: #000; color: white; border: none; cursor: pointer; font-weight: bold;">Pay Now</button>
+                    <button type="button" onclick="closePaymentModal()" id="cancel-payment-btn" style="flex: 1; padding: 10px; background: #ccc; color: #000; border: 1px solid #000; cursor: pointer;">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="shop.js?v=5"></script>
+</body>
+</html>

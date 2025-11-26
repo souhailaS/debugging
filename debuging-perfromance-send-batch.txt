@@ -1,0 +1,30 @@
+  curl -X POST http://localhost:5003/notifications/send-batch \
+    -H "Content-Type: application/json" \
+    -d '{
+      "user_ids": ["user1", "user2", "user3", "user4", "user5"],
+      "message": "You have a new discount code for BLACK FRIDAY!!!"
+    }'
+
+
+  curl -X POST http://localhost:5003/notifications/send-batch \
+    -H "Content-Type: application/json" \
+    -d '{
+      "all": true,
+      "message": "Flash sale - 50% off everything!"
+    }'
+
+
+
+brew install py-spy
+sudo py-spy top --pid x
+
+
+pip install pyinstrument
+pyinstrument services/notification_service.py
+pyinstrument --html --outfile report.html services/notification_service.py // does ot support profiling ulti threaded 
+
+
+pip install scalene
+scalene services/notification_service.py
+https://github.com/plasma-umass/scalene
+

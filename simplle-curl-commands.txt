@@ -1,0 +1,9 @@
+curl -X POST http://localhost:5010/api/inventory/prod001/check \
+    -H "Content-Type: application/json" \
+    -d '{"quantity": 2}'
+
+curl -X POST http://localhost:5010/api/inventory/prod002/check \
+    -H "Content-Type: application/json" \
+    -d '{"quantity": 2}'
+
+curl http://localhost:5010/api/products | jq    

@@ -1,0 +1,6 @@
+- Logic bug (the discount price computation)
+- the bug with the discound code (frontend)
+- the checkout bug
+- the notification bug (performance)
+- the payment race bug
+- opentelemetry (browser limitation)

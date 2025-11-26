@@ -1,0 +1,35 @@
+# Distributed Tracing Setup Commands
+
+# 1. Install OpenTelemetry packages
+pip install opentelemetry-api opentelemetry-sdk opentelemetry-instrumentation-flask opentelemetry-instrumentation-requests opentelemetry-exporter-otlp
+
+# 2. Start Jaeger (keeps running in background)
+docker run -d --name jaeger -p 16686:16686 -p 4318:4318 jaegertracing/all-in-one:latest
+
+# 3. Start all services
+python3 services/user_service.py
+python3 services/inventory_service.py
+python3 services/order_service.py
+python3 services/notification_service.py
+python3 services/payment_service.py
+python3 api_gateway.py
+
+# 4. Open Jaeger UI in browser
+open http://localhost:16686
+
+# 5. Generate traffic (open shop in browser)
+open http://localhost:5010
+
+# 6. View traces in Jaeger
+# - Select service from dropdown
+# - Click "Find Traces"
+# - Click on any trace to see details
+
+# Stop Jaeger when done
+docker stop jaeger
+
+# Start Jaeger again later
+docker start jaeger
+
+# Remove Jaeger completely
+docker rm -f jaeger

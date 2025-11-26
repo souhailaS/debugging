@@ -1,0 +1,125 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: ecommerce_db
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: ecommerce
+      MYSQL_USER: ecommerce_user
+      MYSQL_PASSWORD: ecommerce_pass
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 5s
+      retries: 10
+
+  user-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.service
+    container_name: user_service
+    command: python -u services/user_service.py
+    ports:
+      - "8001:5001"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      - DB_HOST=mysql
+      - DB_USER=ecommerce_user
+      - DB_PASSWORD=ecommerce_pass
+      - DB_NAME=ecommerce
+
+  inventory-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.service
+    container_name: inventory_service
+    command: python -u services/inventory_service.py
+    ports:
+      - "8002:5002"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      - DB_HOST=mysql
+      - DB_USER=ecommerce_user
+      - DB_PASSWORD=ecommerce_pass
+      - DB_NAME=ecommerce
+    volumes:
+      - ./frontend/images:/app/images
+
+  notification-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.service
+    container_name: notification_service
+    command: python -u services/notification_service.py
+    ports:
+      - "8003:5003"
+    environment:
+      - USER_SERVICE_URL=http://user-service:5001
+
+  order-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.service
+    container_name: order_service
+    command: python -u services/order_service.py
+    ports:
+      - "8004:5004"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      - DB_HOST=mysql
+      - DB_USER=ecommerce_user
+      - DB_PASSWORD=ecommerce_pass
+      - DB_NAME=ecommerce
+      - USER_SERVICE_URL=http://user-service:5001
+      - INVENTORY_SERVICE_URL=http://inventory-service:5002
+
+  payment-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.service
+    container_name: payment_service
+    command: python -u services/payment_service.py
+    ports:
+      - "8005:5005"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      - DB_HOST=mysql
+      - DB_USER=ecommerce_user
+      - DB_PASSWORD=ecommerce_pass
+      - DB_NAME=ecommerce
+
+  api-gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile.service
+    container_name: api_gateway
+    command: python -u api_gateway.py
+    ports:
+      - "8000:5000"
+    depends_on:
+      - user-service
+      - inventory-service
+      - notification-service
+      - order-service
+      - payment-service
+    environment:
+      - USER_SERVICE_URL=http://user-service:5001
+      - INVENTORY_SERVICE_URL=http://inventory-service:5002
+      - NOTIFICATION_SERVICE_URL=http://notification-service:5003
+      - ORDER_SERVICE_URL=http://order-service:5004
+      - PAYMENT_SERVICE_URL=http://payment-service:5005
+
+volumes:
+  mysql_data:
